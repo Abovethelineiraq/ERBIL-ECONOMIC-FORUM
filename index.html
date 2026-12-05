@@ -1,1 +1,27 @@
-TODO
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Erbil Economic Forum</title>
+</head>
+<body>
+  <p>Loading the restored Erbil Economic Forum page…</p>
+  <script>
+    fetch("https://raw.githubusercontent.com/Abovethelineiraq/ERBIL-ECONOMIC-FORUM/871bf36f66eb98a07b94bc601a30ad699240e1ad/index.html")
+      .then(function (response) {
+        if (!response.ok) throw new Error("Could not load the saved page.");
+        return response.text();
+      })
+      .then(function (html) {
+        document.open();
+        document.write(html);
+        document.close();
+      })
+      .catch(function () {
+        document.body.innerHTML = "<p>The saved forum page could not be loaded. Please try again later.</p>";
+      });
+  </script>
+</body>
+</html>
