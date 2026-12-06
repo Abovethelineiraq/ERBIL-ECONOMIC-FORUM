@@ -23,6 +23,13 @@
 <meta name="twitter:description" content="Government, business leaders and investors meet at Erbil Rotana Hotel on 28–29 January 2027 for high-level economic dialogue.">
 <meta name="twitter:image" content="https://abovethelineiraq.github.io/ERBIL-ECONOMIC-FORUM/og-image.jpg">
 <meta name="twitter:image:alt" content="Erbil Economic Forum 2027 at Erbil Rotana Hotel">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N9LDQ0PYRQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N9LDQ0PYRQ');
+</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Erbil Economic Forum","startDate":"2027-01-28","endDate":"2027-01-29","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Erbil Rotana Hotel","address":{"@type":"PostalAddress","addressLocality":"Erbil","addressCountry":"IQ"}},"organizer":{"@type":"Organization","name":"Above The Line"},"url":"https://abovethelineiraq.github.io/ERBIL-ECONOMIC-FORUM/"}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5a'/%3E%3Cg fill='%23fff'%3E%3Crect x='10' y='16' width='44' height='6'/%3E%3Crect x='10' y='29' width='32' height='6'/%3E%3Crect x='10' y='42' width='20' height='6'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -372,6 +379,8 @@ $("vName").textContent=C.venue;$("vText").textContent=C.venueText;
 $("faqL").innerHTML=C.faq.map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join("");
 var wa=function(t){return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t)};
 $("wafoot").href=wa("Hello, regarding the Erbil Economic Forum");
+function trackEvent(name,params){if(typeof gtag==="function")gtag("event",name,params||{});}
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){a.addEventListener("click",function(){trackEvent("whatsapp_click",{link_location:a.id||"page"});});});
 
 /* menu */
 var mb=$("menu"),ls=$("links");
@@ -407,6 +416,7 @@ function readRegistration(){
 function sendRegistration(mode){
  var data=readRegistration();if(!data)return;
  var target=mode=== "wa"?data.url:"mailto:"+EMAIL_TO+"?subject="+encodeURIComponent(data.subject)+"&body="+encodeURIComponent(data.text);
+ trackEvent("registration_submit",{method:mode,interest:data.interest});
  msg.className="ok";
  msg.textContent=mode=== "wa"?"Opening WhatsApp… tap send to complete your registration.":"Opening your email app… tap send to complete your registration.";
  window.location.href=target;
